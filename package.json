@@ -1,0 +1,18 @@
+{
+  "name": "thumbnail-generator-lambda",
+  "version": "1.0.0",
+  "description": "",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "package": "powershell -Command \"wsl -d Ubuntu -e bash -c 'cd /mnt/c/Users/Youcode/Desktop/aws/image-resizer-lambda && npm install --production'; Compress-Archive -Path index.mjs, package.json, node_modules -DestinationPath function.zip -Force; Write-Host 'Created function.zip'\"",
+    "prebuild": "npm install"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.0.0",
+    "sharp": "^0.34.5"
+  }
+}
